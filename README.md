@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36613708/README.md)
 # 🔬 SciCalc Studio
 
 ### All-in-One Scientific Laboratory Calculator Suite
