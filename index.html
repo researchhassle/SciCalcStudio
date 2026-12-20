@@ -2342,6 +2342,84 @@
       body { background: #fff !important; color: #000 !important; }
       .calc-card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
     }
+
+    /* Usability refresh: responsive, readable, and consistent across tools */
+    :root { --text-muted: #52647b; --text-subtle: #667991; }
+    html.dark { --text-muted: #b0bfd2; --text-subtle: #9aaec4; }
+    .nav-tabs-wrapper { scrollbar-width: thin; scrollbar-color: #a5b4fc transparent; }
+    .nav-tabs-wrapper::-webkit-scrollbar { display: block; height: 4px; }
+    .nav-tabs-wrapper::-webkit-scrollbar-thumb { background: #a5b4fc; border-radius: 9px; }
+    .tab-btn { min-height: 40px; font-size: .84rem; }
+    .tab-btn.active { background: #4338ca; color: #fff; box-shadow: 0 3px 8px rgba(67,56,202,.28); }
+    .tab-btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #06b6d4; outline-offset: 2px; }
+    .hero { padding: 1.65rem 1.8rem; margin: .5rem 0 1.5rem; }
+    .hero-title { font-size: clamp(1.45rem, 2.6vw, 1.9rem); }
+    .hero-desc { max-width: 58rem; margin-bottom: .9rem; font-size: 1rem; }
+    .hero-links { align-items: center; }
+    .hero-link { min-height: 36px; display: inline-flex; align-items: center; gap: .2rem; font-size: .8rem; }
+    .hero-links::before { content: 'Jump to a tool'; color: #c7d2fe; font-size: .78rem; font-weight: 700; margin-right: .25rem; }
+    .calc-card { scroll-margin-top: 130px; }
+    .card-subtitle, .input-label { font-size: .9rem; }
+    .result-title { font-size: .8rem; }
+    .result-formula, .callout { font-size: .85rem; line-height: 1.55; }
+    .result-box { min-width: 0; border-color: var(--border); }
+    .result-card-inner { min-width: 0; }
+    .result-value { overflow-wrap: anywhere; }
+    .result-box .btn-outline, .result-copy { min-height: 40px; font-weight: 700; }
+    .grid-2col { grid-template-columns: minmax(0, 1fr); }
+    .grid-2col > *, .input-group, .input-row, .table-responsive { min-width: 0; max-width: 100%; }
+    .input-row input, input[type=number], input[type=text] { min-width: 0; }
+    @media (min-width: 1024px) { .grid-2col { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
+    #section-neubauer .sidebar-nav { position: sticky; top: 0; z-index: 12; display:flex; gap:5px; padding:7px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow-sm); }
+    #section-neubauer .sidebar-nav button { flex:1; min-width:0; padding:7px 3px; font-size:11.5px; color:var(--teal-ink); background:var(--teal-soft); border-color:transparent; }
+    #section-neubauer .sidebar-nav button:hover { background:var(--teal-soft-hover); }
+    #section-neubauer .card { scroll-margin-top: 125px; }
+    #section-neubauer .field label { font-size: 12px; }
+    #section-neubauer .card-title { font-size: 13px; }
+    #section-neubauer .card p[style*="font-size:11px"], #section-neubauer .card div[style*="font-size:11px"] { font-size: 12px !important; }
+    #section-neubauer .formula-box { font-size: 12px; line-height:1.55; }
+    /* In the stacked layout the stage must have a real flex basis; otherwise
+       flex: 1 collapses it to 2px and the upload/demo controls cannot receive clicks. */
+    @media (max-width: 1040px) {
+      #section-neubauer .stage-wrap { flex: 0 0 560px; height: 560px; min-height: 560px; }
+    }
+    @media (max-width: 700px) {
+      #section-neubauer .stage-wrap { flex-basis: 620px; height: 620px; min-height: 620px; }
+      #section-neubauer .empty-stage { padding: 16px; }
+      #section-neubauer .empty-card { padding: 22px 18px; }
+    }
+    @media (min-width: 701px) and (max-width: 1040px) {
+      #section-neubauer .sample-input-wrap { display:flex; }
+      #section-neubauer .sample-input { width:120px; }
+    }
+    @media (max-width: 700px) {
+      .header-content { height: 3.6rem; }
+      .brand { gap: .45rem; }
+      .brand-icon { width: 2.1rem; height: 2.1rem; }
+      .brand-title { font-size: 1rem; white-space: nowrap; }
+      .brand-badge { display: none; }
+      .btn-coffee span { display: none; }
+      .btn-coffee { min-width: 40px; }
+      .nav-tabs { padding: .3rem 0; }
+      .tab-btn { min-height: 38px; }
+      .hero { padding: 1.3rem; margin-top: 0; }
+      .hero-links::before { width: 100%; }
+      .calc-card { padding: 1.1rem; margin-bottom: 1rem; }
+      .card-header { gap: .65rem; margin-bottom: 1rem; padding-bottom: 1rem; }
+      .card-title { font-size: 1.1rem; line-height: 1.25; }
+      .card-icon { flex-shrink: 0; width: 2.3rem; height: 2.3rem; }
+      .sub-tab-btn { min-width: min(140px, 100%); }
+      .result-box { padding: 1rem; }
+      .plate-grid { grid-template-columns: repeat(auto-fit,minmax(55px,1fr)); padding: .65rem; }
+      .input-row select { min-width: 90px; max-width: 48%; }
+      #section-neubauer .sidebar-nav { position: static; }
+      #section-neubauer .brand { width:100%; flex-wrap:wrap; gap:8px; }
+      #section-neubauer .sample-input-wrap { display:flex; width:100%; border-left:0; padding-left:0; margin:4px 0; }
+      #section-neubauer .sample-input { flex:1; width:auto; }
+      #section-neubauer .nc-topbar { gap:8px; }
+      #section-neubauer .header-actions { flex-wrap:wrap; }
+    }
+
   </style>
 </head>
 <body>
@@ -2373,8 +2451,8 @@
     <!-- Navigation Tabs -->
     <div class="nav-tabs-wrapper no-print">
       <div class="container">
-        <nav class="nav-tabs">
-          <button class="tab-btn active" id="tab-all" onclick="showTab('all')">All-in-One Workbench</button>
+        <nav class="nav-tabs" aria-label="Calculator navigation">
+          <button class="tab-btn active" id="tab-all" aria-current="page" onclick="showTab('all')">All-in-One Workbench</button>
           <button class="tab-btn" id="tab-molarity" onclick="showTab('molarity')">Molarity & Solutions</button>
           <button class="tab-btn" id="tab-moles" onclick="showTab('moles')">Moles ⇄ Grams</button>
           <button class="tab-btn" id="tab-dilution" onclick="showTab('dilution')">Dilutions & Serial Matrix</button>
@@ -2393,9 +2471,9 @@
     <!-- Hero Banner (All Tools View) -->
     <div class="hero no-print" id="hero-banner">
       <div class="hero-badge"><span class="hero-ico hi-bolt">⚡</span> Complete Laboratory Calculation Platform</div>
-      <h1 class="hero-title">Precision Science Research & Formulation Workbench</h1>
+      <h1 class="hero-title">Your wet-lab calculations, in one place</h1>
       <p class="hero-desc">
-        Integrated suite for molecular biology, chemistry, and pharmacology research labs. Calculate solution molarities, mole-to-gram conversions, multi-step serial dilutions, in vivo animal dosing protocols, scalable buffer recipes, and 4-corner hemocytometer cell counting.
+        Prepare solutions, plan dilutions and dosing, scale buffer recipes, and count cells with the Neubauer Counter — all in your browser.
       </p>
       <div class="hero-links">
         <a href="#section-molarity" class="hero-link"><span class="hero-ico hi-tube">🧪</span> Molarity & Solutions</a>
@@ -2701,6 +2779,7 @@
             <div class="result-title" id="mole-result-title">Calculated Amount of Substance</div>
             <div class="result-value" id="mole-result-val">171.12 μmol</div>
           </div>
+          <button class="btn btn-outline result-copy" type="button" onclick="copyText('mole-result-val')">Copy Result</button>
           <!-- Prefix breakdown table -->
           <div class="table-responsive" style="background: var(--bg-card);">
             <table>
@@ -2775,6 +2854,8 @@
           <div class="callout callout-success" id="sd-pipette-recipe">
             Add <strong>100.0 μL</strong> buffer to wells 2-8. Transfer <strong>50.0 μL</strong> sequentially.
           </div>
+
+          <button class="btn btn-outline result-copy" type="button" style="margin-top:.75rem;width:100%" onclick="copyText('sd-pipette-recipe')">Copy Pipetting Steps</button>
 
           <!-- 96-well visualizer -->
           <div class="plate-grid" id="sd-plate-viz">
@@ -2869,7 +2950,7 @@
         </div>
 
         <!-- Step 3: Generated SOP -->
-        <div class="result-box">
+        <div class="result-box" id="iv-report-result">
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; text-align: center;">
             <div class="result-card-inner">
               <div class="result-title">Working Conc.</div>
@@ -2905,6 +2986,7 @@
             </ol>
           </div>
 
+          <button class="btn btn-outline result-copy" type="button" onclick="copyText('iv-sop-list')">Copy Addition Steps</button>
           <div class="callout callout-warning" style="font-size: 0.75rem;">
             <span class="hero-ico hi-warn">⚠️</span> <strong>Crucial:</strong> Add aqueous phase last and dropwise while vortexing. Ensure complete clarity before moving to the next solvent.
           </div>
@@ -2946,6 +3028,7 @@
             <div class="result-title">Formula Weight (Molecular Weight)</div>
             <div class="result-value" id="formula-mw-val" style="color: var(--accent-amber);">180.156 g/mol</div>
           </div>
+          <button class="btn btn-outline result-copy" type="button" onclick="copyText('formula-mw-val')">Copy Result</button>
           <div class="table-responsive" style="background: var(--bg-card); max-height: 160px;">
             <table>
               <thead>
@@ -3047,6 +3130,7 @@
             <span style="color: var(--text-main);">Scaled Reagent Weighing Table:</span>
             <span id="buffer-badge-sub" style="color: var(--accent-cyan); font-family: var(--font-mono);">Scale: 1.00 L</span>
           </div>
+          <button class="btn btn-outline result-copy" type="button" onclick="copyText('buffer-table-body')">Copy Reagent Table</button>
           <div class="table-responsive" style="background: var(--bg-card);">
             <table>
               <thead>
@@ -3090,8 +3174,7 @@
   <div class="header-actions">
     <button id="btnDemo" class="btn-subtle" title="Load 4 synthetic sample corner images">Load Demo</button>
     <button id="btnCopy" class="hide-sm" disabled>Copy Summary</button>
-    <button id="btnExportPng" class="hide-sm" title="Export 2×2 annotated PNG at 1200 DPI (5.00 × 5.57 in)" disabled>Export PNG</button>
-    <button id="btnExportCsv" disabled>CSV</button>
+    <button id="btnExportReport" title="Open a detailed report to print or save as PDF" disabled>Export Report / PDF</button>
   </div>
 </div>
 
@@ -3174,8 +3257,14 @@
 
   <!-- Right: Results & Detection Controls -->
   <aside class="sidebar">
+    <nav class="sidebar-nav" aria-label="Counter sections">
+      <button type="button" data-nc-jump="nc-count-results">Count</button>
+      <button type="button" data-nc-jump="nc-seeding">Seeding</button>
+      <button type="button" data-nc-jump="nc-detection-settings">Settings</button>
+      <button type="button" data-nc-jump="nc-report-details">Report</button>
+    </nav>
     <!-- Results Card -->
-    <div class="card result-card">
+    <div class="card result-card" id="nc-count-results">
       <div class="card-head">
         <span class="card-title">Cell Count &amp; Total</span>
         <span id="squaresStatus" class="badge badge-neutral">0 / 4 images</span>
@@ -3260,8 +3349,32 @@
       </div>
     </div>
 
+    <!-- Seeding Calculator -->
+    <div class="card" id="nc-seeding">
+      <div class="card-head"><span class="card-title">Cell Seeding Calculator</span></div>
+      <p style="font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.5">Uses the counted concentration of the original suspension, including your dilution factor. Choose your own target and well volume for your cells and plate.</p>
+      <div class="param-grid">
+        <div class="field"><label for="seed-plate">Plate format</label><div class="input-group"><select id="seed-plate" aria-label="Plate format" style="width:100%"><option value="4">4-well plate</option><option value="6">6-well plate</option><option value="12">12-well plate</option><option value="24" selected>24-well plate</option><option value="48">48-well plate</option><option value="96">96-well plate</option><option value="384">384-well plate</option><option value="1536">1536-well plate</option></select></div></div>
+        <div class="field"><label for="seed-wells">Wells to seed</label><div class="input-group"><input id="seed-wells" type="number" min="1" step="1" value="24"></div></div>
+        <div class="field"><label for="seed-mode">Target type</label><div class="input-group"><select id="seed-mode" style="width:100%"><option value="well">Cells per well</option><option value="area">Cells per cm²</option></select></div></div>
+        <div class="field"><label for="seed-target" id="seed-target-label">Target cells per well</label><div class="input-group"><input id="seed-target" type="number" min="0" step="any" placeholder="Enter target"></div></div>
+        <div class="field" id="seed-area-field" style="display:none"><label for="seed-area">Growth area per well (cm²)</label><div class="input-group"><input id="seed-area" type="number" min="0" step="any" placeholder="Check plate specifications"></div></div>
+        <div class="field"><label for="seed-volume">Final volume per well (µL)</label><div class="input-group"><input id="seed-volume" type="number" min="0" step="any" placeholder="Enter volume"></div></div>
+        <div class="field"><label for="seed-extra">Extra mixture (%)</label><div class="input-group"><input id="seed-extra" type="number" min="0" step="any" value="10"></div></div>
+      </div>
+      <div id="seed-result" class="formula-box" role="status" aria-live="polite">Count cells and enter a target and final volume to calculate.</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px">Enter the available original cell suspension volume above, not the chamber loading volume. Verify growth area and working volume against your plate manufacturer's specifications. Mix thoroughly before dispensing.</div>
+    </div>
+
+    <div class="card" id="nc-report-details">
+      <div class="card-head"><span class="card-title">Report Details</span></div>
+      <div class="field"><label for="nc-report-operator">Operator (optional)</label><div class="input-group"><input id="nc-report-operator" type="text" placeholder="Name or ID"></div></div>
+      <div class="field" style="margin-top:8px"><label for="nc-report-notes">Notes (optional)</label><textarea id="nc-report-notes" rows="3" placeholder="Cell line, passage, experiment ID or observations" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font:inherit;resize:vertical"></textarea></div>
+      <p style="font-size:11px;color:var(--muted);margin:8px 0 0">Included in the PDF report. These details are not saved automatically.</p>
+    </div>
+
     <!-- Detection Settings Card -->
-    <div class="card">
+    <div class="card" id="nc-detection-settings">
       <div class="card-head">
         <span class="card-title">Detection Settings</span>
         <button id="btnResetParams" class="btn-ghost btn-sm">Reset</button>
@@ -3529,10 +3642,11 @@
 
     // Tab Navigation
     function showTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
       const activeBtn = document.getElementById('tab-' + tabId);
       if (activeBtn) {
         activeBtn.classList.add('active');
+        activeBtn.setAttribute('aria-current', 'page');
         if (activeBtn.scrollIntoView) activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
       }
 
@@ -4015,9 +4129,21 @@
     }
 
     // Copy helper
-    function copyText(elemId) {
+    async function copyText(elemId) {
       const text = document.getElementById(elemId).innerText;
-      navigator.clipboard.writeText(text);
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard API unavailable');
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand('copy');
+        field.remove();
+        if (!ok) { alert('Copy was unavailable. Please select and copy the result manually.'); return; }
+      }
       alert('Copied to clipboard: ' + text);
     }
 
@@ -4151,8 +4277,6 @@
     btnPickAll: $('btnPickAll'),
     btnCopy: $('btnCopy'),
     btnCopyInline: $('btnCopyInline'),
-    btnExportPng: $('btnExportPng'),
-    btnExportCsv: $('btnExportCsv'),
     btnSaveLog: $('btnSaveLog'),
     btnClearLog: $('btnClearLog'),
     btnAutoGrid: $('btnAutoGrid'),
@@ -5571,27 +5695,50 @@
     });
   }
 
+  let demoLoading = false;
   async function loadDemoImages() {
-    setBusy(true, 'Generating 4 sample corners…');
-    await nextFrame();
+    if (demoLoading) return;
+    demoLoading = true;
+    const topLabel = dom.btnDemo.textContent;
+    const emptyLabel = dom.btnDemoEmpty.textContent;
+    dom.btnDemo.disabled = true;
+    dom.btnDemoEmpty.disabled = true;
     const specs = [
       { seed: 101, count: 62, name: 'demo_TL_10x.png' },
       { seed: 202, count: 58, name: 'demo_TR_10x.png' },
       { seed: 303, count: 65, name: 'demo_BL_10x.png' },
       { seed: 404, count: 55, name: 'demo_BR_10x.png' },
     ];
-    for (let i = 0; i < 4; i++) {
-      setBusy(true, `Analyzing demo ${i + 1}/4…`);
-      await nextFrame();
-      const url = generateDemoCornerDataUrl(specs[i].seed, specs[i].count, 'phase');
-      await assignImageToSlot(i, url, specs[i].name);
+    try {
+      for (let i = 0; i < specs.length; i++) {
+        const progress = `Loading demo ${i + 1}/4…`;
+        dom.btnDemo.textContent = progress;
+        dom.btnDemoEmpty.textContent = progress;
+        setBusy(true, progress);
+        await nextFrame();
+        const url = generateDemoCornerDataUrl(specs[i].seed, specs[i].count, 'phase');
+        await assignImageToSlot(i, url, specs[i].name);
+        if (i === 0) state.activeIdx = 0;
+        // Display each completed corner immediately instead of leaving 0/4 on screen.
+        renderAll(i === 0);
+        await nextFrame();
+      }
+      if (!dom.sampleName.value.trim()) dom.sampleName.value = 'Demo HEK293';
+      syncChips();
+      renderAll(true);
+      showToast('Loaded 4 demo phase-contrast corners (10×).');
+    } catch (err) {
+      console.error('Demo loading failed:', err);
+      renderAll(true);
+      showToast('Demo could not be loaded. Please reload the page and try again.');
+    } finally {
+      setBusy(false);
+      dom.btnDemo.textContent = topLabel;
+      dom.btnDemoEmpty.textContent = emptyLabel;
+      dom.btnDemo.disabled = false;
+      dom.btnDemoEmpty.disabled = false;
+      demoLoading = false;
     }
-    if (!dom.sampleName.value.trim()) dom.sampleName.value = 'Demo HEK293';
-    state.activeIdx = 0;
-    syncChips();
-    setBusy(false);
-    renderAll(true);
-    showToast('Loaded 4 demo phase-contrast corners (10×).');
   }
 
   /* =========================================================================
@@ -5753,6 +5900,7 @@
 
   function renderResults() {
     const s = computeSummary();
+    renderSeeding(s);
     dom.squaresStatus.textContent = `${s.loadedCount} / 4 images`;
     dom.squaresStatus.className = 'badge ' + (s.loadedCount === 4 ? 'badge-ok' : 'badge-neutral');
 
@@ -5773,9 +5921,8 @@
     const hasData = s.n > 0;
     dom.btnCopy.disabled = !hasData;
     dom.btnCopyInline.disabled = !hasData;
-    dom.btnExportPng.disabled = !hasData;
+    document.getElementById('btnExportReport').disabled = !hasData;
     dom.btnSaveLog.disabled = !hasData;
-    dom.btnExportCsv.disabled = !hasData && state.log.length === 0;
 
     if (!hasData) {
       dom.outTotalSci.textContent = '—';
@@ -6488,6 +6635,58 @@
     if (slot.img) { fitView(slot); renderCanvas(false); }
   });
 
+  document.querySelectorAll('#section-neubauer [data-nc-jump]').forEach(button => {
+    button.addEventListener('click', () => {
+      const target = document.getElementById(button.dataset.ncJump);
+      const sidebar = document.querySelector('#section-neubauer .sidebar');
+      if (window.matchMedia('(min-width: 1041px)').matches) {
+        sidebar.scrollTo({ top: target.offsetTop - sidebar.offsetTop - 58, behavior: 'smooth' });
+      } else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Seeding calculations use the concentration of the original cell suspension.
+  const seedEl = (id) => document.getElementById('seed-' + id);
+  function renderSeeding(s = computeSummary()) {
+    const out = seedEl('result');
+    const mode = seedEl('mode').value;
+    seedEl('area-field').style.display = mode === 'area' ? '' : 'none';
+    seedEl('target-label').textContent = mode === 'area' ? 'Target cells per cm²' : 'Target cells per well';
+    const target = Number(seedEl('target').value), area = Number(seedEl('area').value);
+    const wells = Number(seedEl('wells').value), capacity = Number(seedEl('plate').value);
+    const vol = Number(seedEl('volume').value), extra = Number(seedEl('extra').value);
+    const warn = text => { out.textContent = text; };
+    if (!Number.isInteger(wells) || wells < 1 || wells > capacity) return warn(`Enter between 1 and ${capacity} wells for this plate.`);
+    if (!(target > 0) || !(vol > 0) || (mode === 'area' && !(area > 0)) || seedEl('extra').value.trim() === '' || !Number.isFinite(extra) || extra < 0) return warn('Enter a positive target and final well volume' + (mode === 'area' ? ', plus growth area' : '') + ', and a non-negative extra percentage.');
+    if (!s.n || !Number.isFinite(s.conc) || s.conc <= 0) return warn('Count cells first; a positive cell concentration is needed.');
+    const perWell = target * (mode === 'area' ? area : 1);
+    const factor = wells * (1 + extra / 100);
+    const cells = perWell * factor;
+    const stockUl = cells / s.conc * 1000;
+    const totalUl = vol * factor;
+    const mediumUl = totalUl - stockUl;
+    if (![perWell, cells, stockUl, totalUl].every(Number.isFinite)) return warn('Values are too large; please check the inputs.');
+    const fmt = n => n.toLocaleString('en-US', {maximumFractionDigits: 2});
+    if (mediumUl < -1e-9) return warn('The counted suspension is too dilute for this target and final volume. Concentrate the cells, reduce the target, or increase the final well volume.');
+    const availability = s.volMl > 0 && stockUl <= s.volMl * 1000 + 1e-9;
+    out.innerHTML = `<b>${fmt(perWell)} cells per well</b><br>` +
+      `Total cells needed: <b>${fmt(cells)}</b><br>` +
+      `Cell suspension: <b>${fmt(stockUl)} µL</b><br>` +
+      `Add medium: <b>${fmt(Math.max(0, mediumUl))} µL</b><br>` +
+      `Total mixture: <b>${fmt(totalUl)} µL</b><br>` +
+      `Dispense <b>${fmt(vol)} µL per well</b> for ${wells} wells (includes ${fmt(extra)}% extra in the mixture).<br>` +
+      (availability ? 'Available suspension volume is sufficient.' : '<b>Warning: required suspension exceeds the available volume entered above.</b>') +
+      (s.n < 4 ? `<br><b>Preliminary: using ${s.n} included corner${s.n === 1 ? '' : 's'}; verify all four corners.</b>` : '');
+  }
+  ['wells', 'mode', 'target', 'area', 'volume', 'extra'].forEach(id => {
+    seedEl(id).addEventListener('input', () => renderSeeding());
+    seedEl(id).addEventListener('change', () => renderSeeding());
+  });
+  seedEl('plate').addEventListener('change', () => {
+    seedEl('wells').value = seedEl('plate').value;
+    renderSeeding();
+  });
+
   // Volume & DF inputs
   dom.volInput.addEventListener('input', () => {
     state.volume = dom.volInput.value;
@@ -6676,96 +6875,7 @@
     renderResults();
   });
 
-  dom.btnExportCsv.addEventListener('click', () => {
-    const rows = state.log.length ? state.log : (() => {
-      const s = computeSummary();
-      if (!s.n) return [];
-      return [{
-        iso: new Date().toISOString(),
-        sample: dom.sampleName.value.trim() || 'Sample 1',
-        counts: state.slots.map((sl) => (sl.img && sl.included ? getSlotCounts(sl).total : '')),
-        sum: s.sum, squares: s.n, avg: s.avg.toFixed(2),
-        cv: s.cv !== null ? s.cv.toFixed(1) : '',
-        df: s.df, volMl: s.volMl, conc: Math.round(s.conc), total: Math.round(s.total),
-      }];
-    })();
-    if (!rows.length) return;
-    const header = ['Timestamp', 'Sample', 'TL', 'TR', 'BL', 'BR', 'Sum', 'Squares', 'Avg_per_sq', 'CV_pct', 'Dilution_Factor', 'Volume_mL', 'Conc_cells_per_mL', 'Total_cells'];
-    const csv = [header.join(',')].concat(rows.map((r) => [
-      r.iso, `"${String(r.sample).replace(/"/g, '""')}"`,
-      r.counts[0], r.counts[1], r.counts[2], r.counts[3],
-      r.sum, r.squares, r.avg, r.cv, r.df, r.volMl, r.conc, r.total,
-    ].join(','))).join('\n');
-    downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), 'hemocytometer-counts.csv');
-  });
-
-  // IEEE CRC-32 for PNG chunk integrity
-  const CRC32_TABLE = (() => {
-    const tbl = new Uint32Array(256);
-    for (let i = 0; i < 256; i++) {
-      let c = i;
-      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-      tbl[i] = c >>> 0;
-    }
-    return tbl;
-  })();
-
-  function crc32(bytes, start, len) {
-    let c = 0xffffffff;
-    for (let i = start, end = start + len; i < end; i++) {
-      c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
-    }
-    return (c ^ 0xffffffff) >>> 0;
-  }
-
-  function setPngDpi(arrayBuffer, dpi = 1200) {
-    const src = new Uint8Array(arrayBuffer);
-    // Verify PNG signature
-    if (src.length < 33 || src[0] !== 0x89 || src[1] !== 0x50 || src[2] !== 0x4e || src[3] !== 0x47) {
-      return src;
-    }
-    const dv = new DataView(src.buffer, src.byteOffset, src.byteLength);
-    const ppm = Math.round(dpi / 0.0254); // 1200 DPI -> 47244 pixels/meter
-
-    // Build 21-byte pHYs chunk
-    const phys = new Uint8Array(21);
-    const pdv = new DataView(phys.buffer);
-    pdv.setUint32(0, 9, false); // data length
-    phys[4] = 0x70; phys[5] = 0x48; phys[6] = 0x59; phys[7] = 0x73; // "pHYs"
-    pdv.setUint32(8, ppm, false);  // X pixels per meter
-    pdv.setUint32(12, ppm, false); // Y pixels per meter
-    phys[16] = 1;                  // unit = meter
-    pdv.setUint32(17, crc32(phys, 4, 13), false);
-
-    // Copy signature + chunks, inserting pHYs right after IHDR and stripping any prior pHYs
-    const parts = [src.subarray(0, 8)];
-    let offset = 8;
-    let inserted = false;
-    while (offset + 12 <= src.length) {
-      const len = dv.getUint32(offset, false);
-      const total = 12 + len;
-      if (offset + total > src.length) break;
-      const type = String.fromCharCode(src[offset + 4], src[offset + 5], src[offset + 6], src[offset + 7]);
-      if (type !== 'pHYs') {
-        parts.push(src.subarray(offset, offset + total));
-        if (type === 'IHDR' && !inserted) {
-          parts.push(phys);
-          inserted = true;
-        }
-      }
-      offset += total;
-      if (type === 'IEND') break;
-    }
-    if (!inserted) return src;
-
-    const outLen = parts.reduce((a, b) => a + b.length, 0);
-    const out = new Uint8Array(outLen);
-    let pos = 0;
-    for (const part of parts) { out.set(part, pos); pos += part.length; }
-    return out;
-  }
-
-  function renderExportCanvas(targetW, s, name, dpi) {
+  function renderExportCanvas(targetW, s, name) {
     const tile = 520, pad = 16, headH = 56, footH = 68;
     const baseW = tile * 2 + pad * 3;               // 1088
     const baseH = headH + tile * 2 + pad * 3 + footH; // 1212
@@ -6915,62 +7025,55 @@
       lx -= 14;
     }
 
-    const inW = (W / dpi).toFixed(2), inH = (H / dpi).toFixed(2);
-    const dpiStr = `${dpi} DPI · ${W} × ${H} px (${inW} × ${inH} in)`;
-    eg.fillStyle = '#64748b';
-    eg.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
-    eg.fillText(dpiStr, baseW - pad - eg.measureText(dpiStr).width, fy + 52);
-
     return ec;
   }
 
-  dom.btnExportPng.addEventListener('click', async () => {
+  // A self-contained, printable snapshot. Saving as PDF is handled by the browser.
+  document.getElementById('btnExportReport').addEventListener('click', () => {
     const s = computeSummary();
     if (!s.n) return;
-    const DPI = 1200;
-    const name = dom.sampleName.value.trim() || 'Hemocytometer Count';
-    setBusy(true, 'Exporting 1200 DPI PNG…');
-    dom.btnExportPng.disabled = true;
-    await nextFrame();
-
+    const report = window.open('', '_blank');
+    if (!report) { showToast('Allow pop-ups to open the printable PDF report.'); return; }
     try {
-      // 6000 px wide = 5.00 x 5.57 in at 1200 DPI; fall back cleanly on memory-limited browsers
-      const widths = [6000, 4800, 3600];
-      let blob = null, outW = 0, outH = 0;
-      for (const tw of widths) {
-        try {
-          const ec = renderExportCanvas(tw, s, name, DPI);
-          if (!ec) continue;
-          const b = await new Promise((res) => ec.toBlob(res, 'image/png'));
-          if (b && b.size > 1000) { blob = b; outW = ec.width; outH = ec.height; break; }
-        } catch (_) {}
-      }
-      if (!blob) throw new Error('PNG encoding failed');
-      const buf = await blob.arrayBuffer();
-      const dpiBytes = setPngDpi(buf, DPI);
-      const finalBlob = new Blob([dpiBytes], { type: 'image/png' });
-      const safe = name.replace(/[^a-z0-9_-]+/gi, '_');
-      downloadBlob(finalBlob, `${safe}_4corner_1200dpi.png`);
-      showToast(`Exported 1200 DPI PNG (${outW} × ${outH} px).`);
-    } catch (err) {
-      console.error(err);
-      showToast('Could not export PNG — try closing other tabs to free memory.');
-    } finally {
-      setBusy(false);
-      dom.btnExportPng.disabled = false;
-    }
+      const now = new Date();
+      const name = dom.sampleName.value.trim() || 'Untitled sample';
+      const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const fmt = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 4 });
+      const val = id => seedEl(id).value.trim() || 'Not entered';
+      const canvas = renderExportCanvas(2400, s, name);
+      if (!canvas) throw new Error('Unable to render annotated images');
+      const image = canvas.toDataURL('image/png');
+      const rows = state.slots.map(slot => {
+        if (!slot.img) return `<tr><td>${esc(slot.key)} — ${esc(slot.name)}</td><td colspan="7">Image not loaded</td></tr>`;
+        const c = getSlotCounts(slot), r = slot.roi;
+        return `<tr><td>${esc(slot.key)} — ${esc(slot.name)}</td><td>${esc(slot.fileName || 'Unnamed image')}</td><td>${slot.included ? 'Included' : 'Excluded'}</td><td>${c.auto}</td><td>${c.manual}</td><td>${c.excl}</td><td>${c.total}</td><td>${esc([r.x,r.y,r.w,r.h].map(n=>Number(n).toFixed(4)).join(', '))}</td></tr>`;
+      }).join('');
+      const mode = seedEl('mode').value;
+      const seedInputs = [
+        ['Plate format', val('plate') + '-well plate'], ['Wells to seed', val('wells')],
+        ['Target type', mode === 'area' ? 'Cells per cm²' : 'Cells per well'],
+        ['Target', val('target')], ['Growth area per well (cm²)', mode === 'area' ? val('area') : 'Not applicable'],
+        ['Final volume per well (µL)', val('volume')], ['Extra mixture (%)', val('extra')]
+      ].map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+      const seedResult = document.getElementById('seed-result').innerText;
+      const note = document.getElementById('nc-report-notes').value.trim() || 'None entered';
+      const operator = document.getElementById('nc-report-operator').value.trim() || 'Not entered';
+      const p = state.params;
+      const html = `\x3c!doctype html>\x3chtml lang="en">\x3chead><meta charset="utf-8"><title>Neubauer report - ${esc(name)}</title>\x3cstyle>
+        *{box-sizing:border-box}body{font:12px/1.5 Arial,sans-serif;color:#172334;margin:28px auto;max-width:900px;padding:0 20px}h1{font-size:23px;color:#075e59;margin-bottom:2px}h2{font-size:16px;color:#075e59;border-bottom:1px solid #b8d8d5;padding-bottom:4px;margin-top:25px}table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #d4dee0;text-align:left;padding:5px;vertical-align:top;overflow-wrap:anywhere}th{background:#edf5f4}table.details th{width:34%}img{width:100%;height:auto;display:block}.notice{background:#fff5db;border:1px solid #dfbb60;padding:9px}.pre{white-space:pre-wrap;overflow-wrap:anywhere} .print{padding:10px 16px;background:#087f75;color:white;border:0;border-radius:5px;font-weight:bold;cursor:pointer} .foot{font-size:10px;color:#53616b;border-top:1px solid #d4dee0;margin-top:24px;padding-top:8px} @media print{body{max-width:none;margin:0;padding:0}button,.screen-only{display:none}h2{break-after:avoid}table,tr,img{break-inside:avoid} @page{margin:13mm}}
+        \x3c/style>\x3c/head>\x3cbody><button class="print" onclick="window.print()">Print / Save as PDF</button><p class="screen-only">Choose “Save as PDF” in your browser’s print dialog. This report is a snapshot; save it before closing this window.</p>
+        <h1>Neubauer Counter — Detailed Report</h1><p>Exported ${esc(now.toLocaleString())} · ${esc(now.toISOString())}</p>
+        ${s.n < 4 ? '<p class="notice"><b>Incomplete / partial count:</b> fewer than four corner images are included. Results use only included corners.</p>' : ''}
+        <table class="details"><tr><th>Sample</th><td>${esc(name)}</td></tr><tr><th>Operator</th><td>${esc(operator)}</td></tr><tr><th>Notes</th><td class="pre">${esc(note)}</td></tr><tr><th>Chamber</th><td>Improved Neubauer · 1 mm² per large square · chamber depth 0.1 mm</td></tr></table>
+        <h2>Annotated corner images</h2><p>Green: automatic included · Yellow: manual or forced included · Red: excluded. Outlined region shows the counting area; green/red edges show the L-rule when enabled.</p><img src="${image}" alt="Four annotated corner images and count summary">
+        <h2>Corner count details</h2><table><thead><tr><th>Corner</th><th>Source filename</th><th>Status</th><th>Auto included</th><th>Manual added</th><th>Excluded markers</th><th>Count</th><th>ROI x, y, w, h (normalized)</th></tr></thead><tbody>${rows}</tbody></table>
+        <h2>Cell calculation</h2><table class="details"><tr><th>Images loaded / corners included</th><td>${s.loadedCount} / ${s.n}</td></tr><tr><th>Sum / average per included square</th><td>${fmt(s.sum)} / ${fmt(s.avg)}</td></tr><tr><th>Sample CV</th><td>${s.cv === null ? 'Not available' : fmt(s.cv) + '%'}</td></tr><tr><th>Dilution factor</th><td>${fmt(s.df)}×</td></tr><tr><th>Original suspension volume entered</th><td>${esc(state.volume)} ${state.volUnit === 'uL' ? 'µL' : 'mL'} (${fmt(s.volMl)} mL)</td></tr><tr><th>Concentration</th><td>${fmt(s.conc)} cells/mL</td></tr><tr><th>Total cells in entered volume</th><td>${fmt(s.total)} cells</td></tr></table><p>Concentration = (sum ÷ included squares) × dilution factor × 10⁴ cells/mL.<br>Total cells = concentration × original suspension volume in mL.</p>
+        <h2>Cell seeding calculation</h2><table class="details">${seedInputs}</table><p><b>Result and warnings at export:</b></p><div class="pre">${esc(seedResult)}</div>
+        <h2>Detection settings</h2><table class="details"><tr><th>Contrast mode selected</th><td>${esc(p.mode)}</td></tr><tr><th>Sensitivity</th><td>${esc(p.sensitivity)}</td></tr><tr><th>Size range</th><td>${esc(p.minSizeUm)}–${esc(p.maxSizeUm)} µm</td></tr><tr><th>Grid suppression</th><td>${p.gridSuppress ? 'On' : 'Off'}</td></tr><tr><th>Split touching cells</th><td>${p.splitCells ? 'On' : 'Off'}</td></tr><tr><th>L-rule</th><td>${p.lRule ? 'On' : 'Off'}</td></tr></table>
+        <div class="foot">This is a user-generated snapshot of the current session, not a tamper-evident audit trail or a validated regulated record. Verify counts, sample information and plate specifications; retain original images and follow your laboratory's recordkeeping procedures.</div>\x3c/body>\x3c/html>`;
+      report.document.open(); report.document.write(html); report.document.close();
+    } catch (err) { report.close(); console.error(err); showToast('Could not create the report. Please try again.'); }
   });
-
-  function downloadBlob(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
@@ -7027,5 +7130,5 @@
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bfc61bf99c90d6',t:'MTc5NzYxMzc1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bfc61bf99c90d6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ce22e36f1b186d',t:'MTc5Nzc2NDM1Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ce22e36f1b186d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
