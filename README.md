@@ -4,7 +4,7 @@
 
 ShodhaAstra brings frequently used wet-lab calculations into one browser-based workspace. It is designed for researchers, laboratory professionals, life-science students, pharmacologists, and experimental scientists working with solutions, dilutions, formulations, buffers, cell cultures, and PCR/qPCR master mixes.
 
-🌐 **[Open ShodhaAstra](https://researchhassle.github.io/SciCalcStudio/)**
+🌐 **[Open ShodhaAstra](https://researchhassle.github.io/ShodhaAstra/)**
 
 > **Version note:** The features below describe the updated application. If the live website has not yet been updated with the latest HTML file, it may differ from this README.
 
@@ -168,7 +168,7 @@ Presets are editable starting points, not validated protocols. Confirm reagent c
 
 ## 🚀 Getting Started
 
-1. Open the **[live application](https://researchhassle.github.io/SciCalcStudio/)** in a browser.
+1. Open the **[live application](https://researchhassle.github.io/ShodhaAstra/)** in a browser.
 
 2. Choose a calculator from the navigation, or use the All-in-One Workbench.
 
@@ -222,7 +222,7 @@ Refer to the repository's `LICENSE` file, if provided, for the applicable terms 
 
 - **Project:** ShodhaAstra — All-in-One Science Lab Calculator Suite
 
-- **Live application:** [https://researchhassle.github.io/SciCalcStudio/](https://researchhassle.github.io/SciCalcStudio/)
+- **Live application:** [https://researchhassle.github.io/ShodhaAstra/](https://researchhassle.github.io/ShodhaAstra/)
 
 - **GitHub repository:** [https://github.com/researchhassle/SciCalcStudio](https://github.com/researchhassle/SciCalcStudio)
 
