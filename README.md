@@ -202,7 +202,7 @@ Potential additions may include pH and buffer-capacity tools, enzyme kinetics, a
 
 Suggestions, bug reports, feature requests, and scientific feedback are welcome:
 
-1. Open an issue in the [GitHub repository](https://github.com/researchhassle/SciCalcStudio).
+1. Open an issue in the [GitHub repository](https://github.com/researchhassle/ShodhaAstra).
 
 2. Describe the problem or proposed feature and include relevant calculation examples.
 
@@ -224,7 +224,7 @@ Refer to the repository's `LICENSE` file, if provided, for the applicable terms 
 
 - **Live application:** [https://researchhassle.github.io/ShodhaAstra/](https://researchhassle.github.io/ShodhaAstra/)
 
-- **GitHub repository:** [https://github.com/researchhassle/SciCalcStudio](https://github.com/researchhassle/SciCalcStudio)
+- **GitHub repository:** [https://github.com/researchhassle/ShodhaAstra](https://github.com/researchhassle/ShodhaAstra)
 
 - **Developed by:** [Ram Bharti, PhD](https://www.linkedin.com/in/ram-bharti-phd-754921405/)
 
