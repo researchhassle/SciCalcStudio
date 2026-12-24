@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://researchhassle.github.io/ShodhaAstra/sitemap.xml
